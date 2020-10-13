@@ -1,5 +1,16 @@
 Welcome to the kube-resource-report wiki!
 
+## Usage under macOS
+```
+$ kubectl proxy --accept-hosts '.*' & # start proxy to your cluster (e.g. Minikube)
+
+## separated terminal
+$ docker pull dictcp/kube-resource-report
+$ # run kube-resource-report and generate static HTML to ./output
+$ docker run --rm -it -e CLUSTERS=http://docker.for.mac.localhost:8001 --user=$(id -u) -v $(pwd)/output:/output dictcp/kube-resource-report /output
+```
+
+## Update pricing CSV
 1. download CSV from https://www.ec2instances.info/, select the region you need and monthly price
 2. execute the command
 ```
